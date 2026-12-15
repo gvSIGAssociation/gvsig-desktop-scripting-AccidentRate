@@ -27,6 +27,9 @@ class SetOwnershipRuleFixer(RuleFixer):
   def __init__(self, **args):
     RuleFixer.__init__(self, "SetOwnership", "Asignar titularidad", True)
 
+  def getEditableAttributes(self, issue):
+    return ("TITULARIDAD", "CARRETERA", "PK", "OBSERVACIONES")
+
   def fix(self,feature, issue):
     if feature.getType().get("LID_ACCIDENTE") == None:
       # Si no es la tabla de accidentes no hacenos nada
@@ -35,6 +38,8 @@ class SetOwnershipRuleFixer(RuleFixer):
     feature["TITULARIDAD_VIA"] = titularidad
     feature["CARRETERA"] = issue.get("CARRETERA")
     feature["KM"] = issue.get("PK")
+    feature.set('OBSERVACIONES', issue.get('OBSERVACIONES'))
+    
 
 class OwnershipRule(Rule):
   def __init__(self, factory, **args):
@@ -86,7 +91,9 @@ class OwnershipRule(Rule):
           TITULARIDAD_ACCIDENTE=titularidad_accidente,
           TITULARIDAD_TRAMO=TITULARIDAD_DESCONOCIDA,
           FECHA=feature.get("FECHA_ACCIDENTE"),
-          PROVINCIA=feature.get("COD_PROVINCIA")
+          PROVINCIA=feature.get("COD_PROVINCIA"),
+          DESCRIPCION=feature.get("DESCRIPCION"),
+          OBSERVACIONES=feature.get('OBSERVACIONES')
         )
       return
     titularidad_tramo = findOwnership(
@@ -114,7 +121,9 @@ class OwnershipRule(Rule):
           TITULARIDAD_ACCIDENTE=titularidad_accidente,
           TITULARIDAD_TRAMO=titularidad_tramo,
           FECHA=feature.get("FECHA_ACCIDENTE"),
-          PROVINCIA=feature.get("COD_PROVINCIA")
+          PROVINCIA=feature.get("COD_PROVINCIA"),
+          DESCRIPCION=feature.get("DESCRIPCION"),
+          OBSERVACIONES=feature.get('OBSERVACIONES')
         )
       return 
     # Convertimos la titularidad obtenida de la BBDD 
@@ -142,7 +151,9 @@ class OwnershipRule(Rule):
       TITULARIDAD_ACCIDENTE=titularidad_accidente,
       TITULARIDAD_TRAMO=titularidad_tramo,
       FECHA=feature.get("FECHA_ACCIDENTE"),
-      PROVINCIA=feature.get("COD_PROVINCIA")
+      PROVINCIA=feature.get("COD_PROVINCIA"),
+      DESCRIPCION=feature.get("DESCRIPCION"),
+      OBSERVACIONES=feature.get('OBSERVACIONES')
     )
     
 class OwnershipRuleFactory(RuleFactory):

@@ -46,7 +46,9 @@ class DateLockRule(Rule):
                 str(fecha),
                 str(self.fechaDeCierre)),
               fixerId = None, 
-              selected=False
+              selected=False,
+              DESCRIPCION=feature.get("DESCRIPCION"),
+              OBSERVACIONES=feature.get('OBSERVACIONES')
             )
 
 class DateLockRuleFactory(RuleFactory):

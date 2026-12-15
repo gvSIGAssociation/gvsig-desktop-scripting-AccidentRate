@@ -104,6 +104,9 @@ class IgnoreGeocodeErrorAction(RuleFixer):
   def __init__(self):
     RuleFixer.__init__(self, "IgnoreGeocodeError", "Ignora errores de geocodificacion", True)
 
+  def getEditableAttributes(self, issue):
+    return () # no guarda nada de la incidencia
+
   def fix(self,feature, args):
     pass
 
@@ -134,7 +137,9 @@ class GeocodeRule(Rule):
         PK=feature.get("KM"),        
         TITULARIDAD_ACCIDENTE=titularidad_accidente,
         FECHA=feature.get("FECHA_ACCIDENTE"),
-        PROVINCIA=feature.get("COD_PROVINCIA")
+        PROVINCIA=feature.get("COD_PROVINCIA"),
+        DESCRIPCION=feature.get("DESCRIPCION"),
+        OBSERVACIONES=feature.get('OBSERVACIONES')
       )      
       return
     p, f, errmsg, errcode= geocodificar(
@@ -154,13 +159,15 @@ class GeocodeRule(Rule):
         PK=feature.get("KM"),        
         TITULARIDAD_ACCIDENTE=titularidad_accidente,
         FECHA=feature.get("FECHA_ACCIDENTE"),
-        PROVINCIA=feature.get("COD_PROVINCIA")
+        PROVINCIA=feature.get("COD_PROVINCIA"),
+        DESCRIPCION=feature.get("DESCRIPCION"),
+        OBSERVACIONES=feature.get('OBSERVACIONES')
       )
 
 
 class GeocodeRuleFactory(RuleFactory):
   def __init__(self):
-    RuleFactory.__init__(self,"[GVA] Fail if not Geocode (LRS)")
+    RuleFactory.__init__(self,"[GVA] Fail if not Geocode (LRS) (Detection only, don't fix)")
 
   def create(self, **args):
     rule = GeocodeRule(self, **args)

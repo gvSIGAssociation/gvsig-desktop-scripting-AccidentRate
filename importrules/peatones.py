@@ -18,12 +18,17 @@ class AssignPeatonesFromTableFixer(RuleFixer):
   def __init__(self, **args):
     RuleFixer.__init__(self, "AssignPeatonesFromTableFixer", "Corregir Peatones", True)
 
+  def getEditableAttributes(self, issue):
+    return ("TOTAL_PEATONES", "OBSERVACIONES")
+
   def fix(self,feature, issue):
     if feature.getType().get("LID_ACCIDENTE") == None:
       # Si no es la tabla de accidentes no hacenos nada
       return
     peatones = issue.get("TOTAL_PEATONES")
     feature["TOTAL_PEATONES"] = peatones
+    feature.set('OBSERVACIONES', issue.get('OBSERVACIONES'))
+    
 
 class PeatonesRule(Rule):
   def __init__(self, factory, **args):
@@ -54,7 +59,9 @@ class PeatonesRule(Rule):
                   ),
                   fixerId = "AssignPeatonesFromTableFixer", 
                   selected=True,
-                  TOTAL_PEATONES=totalPeatones
+                  TOTAL_PEATONES=totalPeatones,
+                  DESCRIPCION=feature.get("DESCRIPCION"),
+                  OBSERVACIONES=feature.get('OBSERVACIONES')
                 )
     DisposeUtils.dispose(storePeatones)
 class PeatonesRuleFactory(RuleFactory):

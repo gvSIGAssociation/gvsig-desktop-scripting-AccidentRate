@@ -36,7 +36,9 @@ class AvailableValuesRule(Rule):
                       ),
                       fixerId = None, 
                       selected=True,
-                      FIELD_NO_AVAILABLE=attr.getName()
+                      FIELD_NO_AVAILABLE=attr.getName(),
+                      DESCRIPCION=feature.getOrDefault("DESCRIPCION", None),
+                      OBSERVACIONES=feature.getOrDefault('OBSERVACIONES', None)
                     )
 
 class AvailableValuesRuleFactory(RuleFactory):

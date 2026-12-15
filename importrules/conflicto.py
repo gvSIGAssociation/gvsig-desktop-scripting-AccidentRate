@@ -55,7 +55,9 @@ class ConflictRule(Rule):
       TITULARIDAD_ACCIDENTE=feature.get("TITULARIDAD_VIA"),
       TITULARIDAD_TRAMO=None,
       FECHA=feature.get("FECHA_ACCIDENTE"),
-      PROVINCIA=feature.get("COD_PROVINCIA")
+      PROVINCIA=feature.get("COD_PROVINCIA"),
+      DESCRIPCION=feature.get("DESCRIPCION"),
+      OBSERVACIONES=feature.get('OBSERVACIONES')
     )
     
 class ConflictRuleFactory(RuleFactory):

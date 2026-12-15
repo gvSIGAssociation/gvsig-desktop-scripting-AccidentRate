@@ -78,7 +78,9 @@ class CodigoINERule(Rule):
           CODERR_CODIGO_INE_NO_ENCONTRADO,
           u"Imposible asignar el codigo INE de la provincia "+prov,
           fixerID="FixCodigoINEProvError",
-          selected=False #,
+          selected=False,
+          DESCRIPCION=feature.get('DESCRIPCION'),
+          OBSERVACIONES=feature.get('OBSERVACIONES') #,
           #INE_MUNICIPIO=munData.get("MUN_INE"),
           #PMUNICIPIO=munData.get("MUNICIPIO")
         )
@@ -89,7 +91,9 @@ class CodigoINERule(Rule):
           CODERR_CODIGO_INE_NO_ENCONTRADO,
           u"Imposible asignar el codigo INE del municipio "+ mun,
           fixerID="FixCodigoINEMuniError",
-          selected=False #,
+          selected=False,
+          DESCRIPCION=feature.get('DESCRIPCION'),
+          OBSERVACIONES=feature.get('OBSERVACIONES') #,
           #INE_PROVINCIA=provData.get("PROV_INE"),
           #PPROVINCIA=provData.get("PROVINCIA")
         )
@@ -100,7 +104,9 @@ class CodigoINERule(Rule):
           CODERR_CODIGO_INE_NO_ENCONTRADO,
           u"Imposible asignar los codigos INE de la provincia "+prov+u" y el municipio "+ mun,
           fixerID="FixCodigoINEProvMuniError",
-          selected=False #,
+          selected=False,
+          DESCRIPCION=feature.get('DESCRIPCION'),
+          OBSERVACIONES=feature.get('OBSERVACIONES') #,
           #INE_PROVINCIA=None,
           #PPROVINCIA=None,
           #INE_MUNICIPIO=None,
@@ -148,7 +154,9 @@ class CodigoINERule(Rule):
             fixerID="FixCodigoINEMuniError",
             selected=True,
             INE_MUNICIPIO=possibleMunData["INEMun"],
-            PMUNICIPIO=possibleMunData["Mun"]
+            PMUNICIPIO=possibleMunData["Mun"],
+            DESCRIPCION=feature.get('DESCRIPCION'),
+            OBSERVACIONES=feature.get('OBSERVACIONES')
           )
 
       #COMPROBAR SI ESTAN BIEN 
@@ -168,7 +176,9 @@ class CodigoINERule(Rule):
               fixerID="FixCodigoINEProvError",
               selected=True,
               INE_PROVINCIA=possibleProvData["INEProv"],
-              PPROVINCIA=possibleProvData["Prov"]
+              PPROVINCIA=possibleProvData["Prov"],
+              DESCRIPCION=feature.get('DESCRIPCION'),
+              OBSERVACIONES=feature.get('OBSERVACIONES')
             )
 
         provData = self.ineUtils.findProv(prov)
@@ -184,7 +194,9 @@ class CodigoINERule(Rule):
               fixerID="FixCodigoINEProvError",
               selected=True,
               INE_PROVINCIA=possibleProvData["INEProv"],
-              PPROVINCIA=possibleProvData["Prov"]
+              PPROVINCIA=possibleProvData["Prov"],
+              DESCRIPCION=feature.get('DESCRIPCION'),
+              OBSERVACIONES=feature.get('OBSERVACIONES')
             )
 
       if issueProv != None:
@@ -228,7 +240,9 @@ class CodigoINERule(Rule):
               fixerID="FixCodigoINEMuniError",
               selected=True,
               INE_MUNICIPIO=possibleMunData["INEMun"],
-              PMUNICIPIO=possibleMunData["Mun"]
+              PMUNICIPIO=possibleMunData["Mun"],
+              DESCRIPCION=feature.get('DESCRIPCION'),
+              OBSERVACIONES=feature.get('OBSERVACIONES')
             )
             
       if issueMuni != None:

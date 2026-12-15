@@ -175,17 +175,24 @@ class FixCodigoINEProvErrorAction(RuleFixer):
   def __init__(self):
     RuleFixer.__init__(self, "FixCodigoINEProvError", "Arregla el codigo INE de la provincia", True)
 
+  def getEditableAttributes(self, issue):
+    return ("INE_PROVINCIA", "OBSERVACIONES")
+
   def fix(self,feature, issue):
     ft = feature.getStore().getDefaultFeatureType()
     if ft.get("COD_PROVINCIA") == None or ft.get("INE_PROVINCIA") == None:
       return
     ineCodP=issue.get("INE_PROVINCIA")
     feature["INE_PROVINCIA"]=ineCodP
+    feature.set('OBSERVACIONES', issue.get('OBSERVACIONES'))
 
 
 class FixCodigoINEMuniErrorAction(RuleFixer):
   def __init__(self):
     RuleFixer.__init__(self, "FixCodigoINEMuniError", "Arregla el codigo INE del municipio", True)
+
+  def getEditableAttributes(self, issue):
+    return ("INE_MUNICIPIO", "OBSERVACIONES")
 
   def fix(self,feature, issue):
     ft = feature.getStore().getDefaultFeatureType()
@@ -193,10 +200,14 @@ class FixCodigoINEMuniErrorAction(RuleFixer):
       return
     ineCodM=issue.get("INE_MUNICIPIO")
     feature["INE_MUNICIPIO"]=ineCodM
+    feature.set('OBSERVACIONES', issue.get('OBSERVACIONES'))
 
 class FixCodigoINEProvMuniErrorAction(RuleFixer):
   def __init__(self):
     RuleFixer.__init__(self, "FixCodigoINEProvMuniError", "Arregla el codigo INE de la provincia y municipio", True)
+
+  def getEditableAttributes(self, issue):
+    return ("INE_PROVINCIA", "INE_MUNICIPIO", "OBSERVACIONES")
 
   def fix(self,feature, issue):
     ft = feature.getStore().getDefaultFeatureType()
@@ -206,6 +217,7 @@ class FixCodigoINEProvMuniErrorAction(RuleFixer):
     ineCodM=issue.get("INE_MUNICIPIO")
     feature["INE_PROVINCIA"]=ineCodP
     feature["INE_MUNICIPIO"]=ineCodM
+    feature.set('OBSERVACIONES', issue.get('OBSERVACIONES'))
 
       
 def selfRegister():

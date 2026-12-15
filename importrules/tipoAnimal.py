@@ -17,6 +17,9 @@ class TipoAnimalRuleFixer(RuleFixer):
   def __init__(self, **args):
     RuleFixer.__init__(self, "TipoAnimalRuleFixer", "Corregir tipo animal", True)
 
+  def getEditableAttributes(self, issue):
+    return ("TIPO_ACC_COLISION", "TIPO_ACC_ANIMAL", "FC_IRRUPCION_ANIMAL", "OBSERVACIONES")
+
   def fix(self,feature, issue):
     if feature.getType().get("LID_ACCIDENTE") == None:
       # Si no es la tabla de accidentes no hacenos nada
@@ -24,6 +27,7 @@ class TipoAnimalRuleFixer(RuleFixer):
     feature["TIPO_ACC_COLISION"] = issue.get("TIPO_ACC_COLISION")
     feature["TIPO_ACC_ANIMAL"] = issue.get("TIPO_ACC_ANIMAL")
     feature["FC_IRRUPCION_ANIMAL"] = issue.get("FC_IRRUPCION_ANIMAL")
+    feature.set('OBSERVACIONES', issue.get('OBSERVACIONES'))
 
 class TipoAnimalRule(Rule):
   def __init__(self, factory, **args):
@@ -75,7 +79,9 @@ class TipoAnimalRule(Rule):
         fixerId = "TipoAnimalRuleFixer", 
         TIPO_ACC_COLISION=tipoAccColision,
         TIPO_ACC_ANIMAL=tipoAccAnimalSugerido,
-        FC_IRRUPCION_ANIMAL=irrupcionAnimalSugerido
+        FC_IRRUPCION_ANIMAL=irrupcionAnimalSugerido,
+        DESCRIPCION=feature.get("DESCRIPCION"),
+        OBSERVACIONES=feature.get('OBSERVACIONES')
       )
       
 class TipoAnimalRuleFactory(RuleFactory):
